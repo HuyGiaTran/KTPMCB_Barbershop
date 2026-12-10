@@ -1,0 +1,38 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.nova/
+.zed/
+.cursor/
+.codex/
+
+# Environment & Secrets (NEVER commit secrets, API keys, or personal data)
+.env
+.env.*
+!.env.example
+auth.json
+*.key
+
+# Logs & Cache
+*.log
+.phpunit.result.cache
+.phpunit.cache/
+.composer-cache/
+
+# Dependencies
+vendor/
+node_modules/
+composer.phar
+
+# Build & Test artifacts
+coverage/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+app/public/build/
+app/public/hot
+app/public/storage
+app/storage/pail/
