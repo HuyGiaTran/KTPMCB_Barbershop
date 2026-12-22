@@ -59,6 +59,10 @@ class PaymentController extends Controller
             return back()->with('success', 'Khoản cọc này đã được xác nhận trước đó.');
         }
 
+        if (in_array($payment->status, ['cancelled', 'failed'], true)) {
+            return back()->with('error', 'Không thể xác nhận khoản cọc đã bị hủy hoặc đã thất bại.');
+        }
+
         $this->paymentFlowService->confirmDepositPayment(
             $payment,
             $validated['transaction_reference'] ?? null

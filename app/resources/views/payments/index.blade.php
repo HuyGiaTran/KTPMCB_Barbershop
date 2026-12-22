@@ -124,7 +124,7 @@
                                     </small>
                                 </td>
                                 <td class="pe-3">
-                                    @if($payment->status !== 'paid')
+                                    @if(in_array($payment->status, ['pending', 'awaiting_confirmation'], true))
                                         <form method="POST" action="{{ route('admin.payments.confirmDeposit', $payment) }}" class="mb-2">
                                             @csrf
                                             @method('PATCH')
@@ -152,8 +152,10 @@
                                                 <i class="bi bi-x-circle"></i> Từ chối / hoàn về chưa cọc
                                             </button>
                                         </form>
-                                    @else
+                                    @elseif($payment->status === 'paid')
                                         <span class="text-muted small">Khoản cọc đã hoàn tất</span>
+                                    @else
+                                        <span class="text-muted small">Khoản cọc đã đóng / không thể duyệt</span>
                                     @endif
                                 </td>
                             </tr>

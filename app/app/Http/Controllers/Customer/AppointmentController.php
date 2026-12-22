@@ -143,18 +143,11 @@ class AppointmentController extends Controller
         }
 
         $payment = $this->paymentFlowService->createDepositPayment($bookingAppointments, $request->user());
-        
-        try {
-            $paymentUrl = app(\App\Services\PaymentService::class)->createPaymentUrlForPayment($payment, [
-                'ip_addr' => $request->ip(),
-            ]);
+        $this->paymentFlowService->markDepositAsAwaitingConfirmation($payment);
 
-            return redirect()->away($paymentUrl);
-        } catch (\Exception $e) {
-            return redirect()
-                ->route('customer.appointments.show', $primaryAppointment)
-                ->with('error', 'Lỗi tạo giao dịch VNPAY: ' . $e->getMessage());
-        }
+        return redirect()
+            ->route('customer.appointments.show', $primaryAppointment)
+            ->with('success', 'Đã ghi nhận thông báo chuyển khoản đặt cọc. Vui lòng chờ admin xác nhận.');
 
     }
 

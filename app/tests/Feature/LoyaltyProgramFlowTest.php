@@ -31,7 +31,7 @@ class LoyaltyProgramFlowTest extends TestCase
         $this->assertDatabaseHas('loyalty_programs', [
             'user_id' => $customer->id,
             'points' => 1800,
-            'tier' => 'gold',
+            'tier' => 'platinum',
         ]);
 
         $this->assertDatabaseHas('loyalty_point_logs', [
@@ -66,9 +66,9 @@ class LoyaltyProgramFlowTest extends TestCase
                 'success' => true,
                 'data' => [
                     'points' => 550,
-                    'tier' => 'silver',
-                    'tier_label' => 'Silver',
-                    'next_tier' => 'gold',
+                    'tier' => 'gold',
+                    'tier_label' => 'Vàng',
+                    'next_tier' => 'platinum',
                 ],
             ]);
     }

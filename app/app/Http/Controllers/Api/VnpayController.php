@@ -108,6 +108,22 @@ class VnpayController extends Controller
             );
         }
 
+        $amountValid = $payment
+            ? $this->paymentService->matchesPaymentAmount($payment, (int) ($payload['vnp_Amount'] ?? 0))
+            : $this->paymentService->matchesAmount($invoice, (int) ($payload['vnp_Amount'] ?? 0));
+
+        if (! $amountValid) {
+            return $this->callbackResponse(
+                $request,
+                false,
+                'Số tiền thanh toán VNPAY không khớp với đơn hàng.',
+                $payment,
+                $invoice,
+                $payload,
+                400
+            );
+        }
+
         if ($this->paymentService->isSuccessfulPayment($payload)) {
             if ($payment) {
                 $this->paymentFlowService->settleSuccessfulPayment($payment, $payload);

@@ -127,7 +127,7 @@ class PaymentFlowService
 
     public function confirmDepositPayment(Payment $payment, ?string $transactionReference = null): bool
     {
-        if (! $payment->isDeposit()) {
+        if (! $payment->isDeposit() || in_array($payment->status, ['cancelled', 'failed', 'paid'], true)) {
             return false;
         }
 

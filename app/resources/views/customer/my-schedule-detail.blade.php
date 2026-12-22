@@ -183,12 +183,9 @@
 
                 <div class="mt-4 d-flex flex-wrap gap-2">
                     @if(!$showPaymentPanel && $canDeposit)
-                        <form method="POST" action="{{ route('customer.appointments.processDeposit', $appointment) }}" class="d-inline">
-                            @csrf
-                            <button type="submit" class="btn-gold">
-                                <i class="bi bi-credit-card-2-front"></i> Thanh toán cọc qua VNPAY
-                            </button>
-                        </form>
+                        <a href="{{ route('customer.appointments.deposit', $appointment) }}" class="btn-gold">
+                            <i class="bi bi-qr-code"></i> Xem QR đặt cọc
+                        </a>
                     @endif
 
                     @if($canCancel)
@@ -292,20 +289,31 @@
         @if($showPaymentPanel)
             <div class="card">
                 <div class="card-head">
-                    <i class="bi bi-credit-card me-2" style="color:var(--primary);"></i>Thanh toán cọc cho lượt hẹn
+                    <i class="bi bi-qr-code me-2" style="color:var(--primary);"></i>Mã QR chuyển khoản đặt cọc
                 </div>
                 <div class="card-body">
                     <div class="payment-box">
                         <p class="mb-2"><strong>Số tiền cọc:</strong> {{ number_format($depositAmount ?? 50000, 0, ',', '.') }}đ</p>
+                        <p class="mb-2"><strong>Nội dung chuyển khoản:</strong> <code>{{ $transferContent }}</code></p>
+                        @if($transferConfigured)
+                            <p class="mb-2"><strong>Ngân hàng:</strong> {{ $transferBankName }} · <strong>STK:</strong> <code>{{ $transferBankAccount }}</code> · <strong>Chủ TK:</strong> {{ $transferAccountName }}</p>
+                            @if($transferQrUrl)
+                                <div class="my-3 text-center">
+                                    <img src="{{ $transferQrUrl }}" alt="Mã QR chuyển khoản đặt cọc" class="img-fluid rounded border" style="max-width:260px;">
+                                </div>
+                            @endif
+                        @else
+                            <p class="mb-2 text-warning"><em>Thông tin ngân hàng QR chưa được cấu hình trong môi trường.</em></p>
+                        @endif
                         <p class="mb-2"><strong>Phạm vi áp dụng:</strong> Khoản cọc này áp dụng cho toàn bộ lượt hẹn <strong>{{ $bookingReference }}</strong>, không phải từng dịch vụ riêng lẻ.</p>
-                        <p class="mb-0"><strong>Lưu ý quan trọng:</strong> Sau khi thanh toán cọc thành công, lịch hẹn sẽ chuyển sang trạng thái xác nhận và không thể hủy online nữa.</p>
+                        <p class="mb-0"><strong>Lưu ý quan trọng:</strong> Sau khi chuyển khoản, bấm xác nhận bên dưới để cửa hàng đối soát và chuyển lịch hẹn sang trạng thái đã xác nhận.</p>
                     </div>
 
                     <div class="mt-3 d-flex gap-2 flex-wrap">
                         <form method="POST" action="{{ route('customer.appointments.processDeposit', $appointment) }}">
                             @csrf
                             <button type="submit" class="btn-gold">
-                                <i class="bi bi-credit-card-2-front"></i> Thanh toán qua VNPAY Sandbox
+                                <i class="bi bi-check2-circle"></i> Tôi đã chuyển khoản cọc
                             </button>
                         </form>
                     </div>
