@@ -44,8 +44,8 @@ jobs:
           php artisan key:generate
           mkdir -p ../test-results
 
-      - name: Chạy bộ kiểm thử PHPUnit
-        run: ./vendor/bin/phpunit --testdox --log-junit ../test-results/phpunit-junit.xml
+      - name: Chạy bộ kiểm thử PHPUnit và xuất báo cáo độ bao phủ (HTML)
+        run: php -d pcov.enabled=1 -d pcov.directory=app ./vendor/bin/phpunit --testdox --log-junit ../test-results/phpunit-junit.xml --coverage-html ../test-results/coverage-html --coverage-text
 
       - name: Lưu báo cáo kiểm thử làm Artifact
         if: always()
