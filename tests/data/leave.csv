@@ -1,0 +1,9 @@
+id,status,first_day,last_day,booking_day,blocked
+P1_approved,approved,2030-01-07,2030-01-07,2030-01-07,1
+L_pending,pending,2030-01-07,2030-01-07,2030-01-07,0
+L_rejected,rejected,2030-01-07,2030-01-07,2030-01-07,0
+L_before,approved,2030-01-08,2030-01-10,2030-01-07,0
+L_first,approved,2030-01-08,2030-01-10,2030-01-08,1
+L_inside,approved,2030-01-08,2030-01-10,2030-01-09,1
+L_last,approved,2030-01-08,2030-01-10,2030-01-10,1
+L_after,approved,2030-01-08,2030-01-10,2030-01-11,0
