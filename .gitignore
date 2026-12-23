@@ -36,3 +36,4 @@ app/public/build/
 app/public/hot
 app/public/storage
 app/storage/pail/
+app/database/playwright_testing.sqlite
